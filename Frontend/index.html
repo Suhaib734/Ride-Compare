@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RideCompare Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <section id="login-page" class="login-container">
+        <div class="login-content">
+            <div class="brand-logo">
+                <i class="fa-solid fa-bolt"></i> RideCompare
+            </div>
+            <h1>Move better.</h1>
+            <p>Real-time price comparison engine.</p>
+            <div class="login-form">
+                <div class="input-box">
+                    <span class="country-code">🇮🇳 +91</span>
+                    <input type="tel" id="mobile-num" placeholder="Enter mobile number" maxlength="10">
+                </div>
+                <button class="btn-primary" onclick="handleLogin()">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="main-app" class="app-container" style="display: none;">
+        
+        <header>
+            <div class="app-logo">RideCompare</div>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div class="user-profile" onclick="handleLogout()">
+                    <i class="fa-solid fa-power-off"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="map-background">
+            <div class="pulse-marker pickup-marker"></div>
+            <div class="pulse-marker drop-marker"></div>
+        </div>
+
+        <div class="booking-panel">
+            
+            <div class="input-section">
+                <div class="route-line">
+                    <div class="dot start"></div>
+                    <div class="line"></div>
+                    <div class="dot end"></div>
+                </div>
+                <div class="text-inputs">
+                    <input type="text" id="pickup" value="Indiranagar, Bangalore" readonly>
+                    <div class="separator"></div>
+                    <input type="text" id="drop" placeholder="Where to?">
+                </div>
+            </div>
+
+            <button id="search-btn" class="btn-black" onclick="initiateSearch()">
+                Check Prices
+            </button>
+
+            <div id="skeleton-loader" class="skeleton-box" style="display: none;">
+                <div class="sk-row"></div>
+                <div class="sk-row"></div>
+                <div class="sk-row"></div>
+                <div class="sk-row"></div>
+            </div>
+
+            <div id="results-area" class="results-area" style="display: none;">
+                <div class="filter-bar">
+                    <span>Sorted by: <b>Cheapest</b></span>
+                    <span class="live-tag"><span class="blink">●</span> Live</span>
+                </div>
+
+                <div class="table-scroll">
+                    <table id="comparison-table">
+                        </table>
+                </div>
+
+                <button class="btn-outline" onclick="resetSearch()">Check Another Ride</button>
+            </div>
+        </div>
+
+        <div id="booking-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="spinner"></div>
+                <h3>Connecting to driver...</h3>
+                <p id="booking-details">Requesting Uber Auto...</p>
+                <button class="btn-cancel" onclick="closeModal()">Cancel Request</button>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+:root {
+    --bg: #f4f4f4;
+    --surface: #ffffff;
+    --text: #111111;
+    --border: #e5e5e5;
+    --accent: #000000;
+    --green: #27ae60;
+    --surge: #e74c3c;
+}
+
+[data-theme="dark"] {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --text: #ffffff;
+    --border: #333333;
+    --accent: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: background 0.3s, color 0.3s; }
+body { background: var(--bg); height: 100vh; overflow: hidden; color: var(--text); }
+
+/* --- LOGIN --- */
+.login-container { height: 100vh; display: flex; justify-content: center; align-items: center; background: var(--surface); position: absolute; z-index: 200; width: 100%; }
+.login-content { text-align: center; max-width: 400px; width: 90%; }
+.brand-logo { font-size: 28px; font-weight: 700; margin-bottom: 15px; color: var(--text); }
+.input-box { display: flex; align-items: center; background: var(--bg); padding: 12px; border-radius: 8px; margin: 20px 0; border: 1px solid var(--border); }
+.input-box input { border: none; background: transparent; width: 100%; outline: none; font-size: 16px; color: var(--text); }
+.btn-primary { width: 100%; padding: 14px; background: var(--accent); color: var(--bg); border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+/* --- APP UI --- */
+.app-container { position: relative; height: 100vh; width: 100%; }
+
+header { position: absolute; top: 0; width: 100%; padding: 20px; display: flex; justify-content: space-between; z-index: 10; pointer-events: none; }
+.app-logo { background: var(--surface); padding: 8px 16px; border-radius: 20px; font-weight: 700; box-shadow: 0 4px 10px rgba(0,0,0,0.1); pointer-events: auto; }
+.header-actions { display: flex; gap: 10px; pointer-events: auto; }
+.theme-toggle, .user-profile { background: var(--surface); width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; border: none; color: var(--text); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+.map-background { height: 100%; background: #e0e0e0; position: relative; }
+[data-theme="dark"] .map-background { background: #2c2c2c; }
+
+/* Pulse Markers */
+.pulse-marker { position: absolute; width: 15px; height: 15px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 rgba(0,0,0, 0.4); animation: pulse 2s infinite; }
+.pickup-marker { background: black; top: 45%; left: 45%; }
+.drop-marker { background: var(--green); top: 35%; left: 60%; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.4); } 70% { box-shadow: 0 0 0 20px rgba(0, 0, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); } }
+
+/* Booking Panel */
+.booking-panel { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 600px; background: var(--surface); border-radius: 24px 24px 0 0; padding: 25px; box-shadow: 0 -10px 30px rgba(0,0,0,0.1); max-height: 85vh; }
+
+.input-section { display: flex; background: var(--bg); padding: 15px; border-radius: 12px; margin-bottom: 20px; }
+.route-line { display: flex; flex-direction: column; align-items: center; margin-right: 15px; padding-top: 5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot.start { background: var(--text); }
+.dot.end { background: var(--green); }
+.line { width: 2px; height: 30px; background: var(--border); margin: 3px 0; }
+.text-inputs input { width: 100%; background: transparent; border: none; padding: 8px 0; outline: none; color: var(--text); font-weight: 500; }
+.separator { height: 1px; background: var(--border); width: 100%; }
+
+.btn-black { width: 100%; background: var(--accent); color: var(--bg); padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 600; border: none; cursor: pointer; }
+
+/* --- RESULTS & TABLE --- */
+.filter-bar { display: flex; justify-content: space-between; font-size: 12px; color: var(--text); margin-bottom: 10px; opacity: 0.7; }
+.blink { color: red; animation: blinker 1s linear infinite; }
+@keyframes blinker { 50% { opacity: 0; } }
+
+.table-scroll { overflow-x: auto; margin-bottom: 15px; border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; min-width: 400px; }
+
+thead th { background: var(--bg); padding: 15px; text-align: center; border-bottom: 2px solid var(--border); }
+.logo-stack i { font-size: 20px; margin-bottom: 5px; display: block; }
+.uber { color: var(--text); } .ola { color: #bcf00c; } .rapido { color: #f9c935; } .namma { color: #f57f20; }
+
+tbody tr { border-bottom: 1px solid var(--border); }
+.vehicle-col { background: var(--surface); padding: 15px; font-weight: 600; color: var(--text); border-right: 1px solid var(--border); text-align: center; }
+
+.price-cell { text-align: center; padding: 12px; cursor: pointer; transition: 0.2s; position: relative; }
+.price-cell:hover { background: var(--bg); }
+.price { font-weight: 700; font-size: 15px; color: var(--text); display: block; }
+.surge-icon { font-size: 10px; color: var(--surge); font-weight: bold; display: block; margin-top: 2px; }
+.cheapest { color: var(--green); }
+.cheapest::after { content: 'BEST'; position: absolute; top: 2px; right: 2px; font-size: 8px; background: var(--green); color: white; padding: 2px 4px; border-radius: 4px; }
+
+/* --- SKELETON LOADER --- */
+.skeleton-box { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.sk-row { height: 50px; background: linear-gradient(90deg, var(--bg) 25%, var(--border) 50%, var(--bg) 75%); background-size: 200% 100%; border-radius: 8px; animation: shimmer 1.5s infinite; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* --- MODAL --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 100; display: none; justify-content: center; align-items: center; }
+.modal-content { background: var(--surface); padding: 30px; border-radius: 16px; text-align: center; width: 80%; max-width: 300px; }
+.spinner { width: 40px; height: 40px; border: 4px solid var(--border); border-top: 4px solid var(--text); border-radius: 50%; margin: 0 auto 15px; animation: spin 1s infinite linear; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.btn-cancel { margin-top: 20px; background: transparent; border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; color: var(--text); cursor: pointer; }
+.btn-outline { width: 100%; padding: 12px; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 8px; margin-top: 10px; cursor: pointer; }
